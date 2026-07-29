@@ -1,11 +1,17 @@
 import java.util.*;
 
-
 public class Bounder {
 
 
    private final List<String> elements;
    private final int capacity; 
+
+   //Abstraction Function:AF(elements) = ข้อมูลที่จะถูกอ่าน/ใช้งาน ตามลำดับ
+
+   //Representation Invariant:
+   //ใน elements ต้องมีข้อมูล
+   //ข้อมูลใน elements ต้องมีค่าจริงๆ
+   //ข้อมูลใน elements ต้องไม่เป็นค่าว่าง
 
    // ===== Creator =====
    /**
