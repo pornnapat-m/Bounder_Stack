@@ -41,6 +41,7 @@ public class Bounder {
             if(s.trim()==""){throw new IllegalArgumentException();}
             
         }
+       checkRep();
     }
    
     // Push Mutators
