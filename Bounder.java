@@ -17,12 +17,36 @@ public class Bounder {
         
     }
     /**
+ 
+     * ในlistต้องข้อมูล
+     * ข้อมูลแต่ละตัวจะต้องไม่เป็นค่าว่าง
+     */
+
+    private void Checkrep(){
+        assert elements !=null:"ในlistมีข้อมูล";
+        for(String s:elements){
+            assert s.trim()!="":"มีข้อมูล";
+        }
+
+    }
+    /**
+
      * สร้างArrayListจากข้อมูลที่ใส่
      * @param element คือ ข้อมูลเริ่มต้น
      */
     public Bounder(List<String> element) {
+
+        if(element == null ) throw new IllegalArgumentException("ไม่มีข้อมูลเริ่มต้น");
         this.elements = new ArrayList<>(element);
         this.capacity = elements.size();
+        for (String s : element) {
+            if(s.trim()==""){throw new IllegalArgumentException();}
+            
+        }
+
+        this.elements = new ArrayList<>(element);
+        this.capacity = elements.size();
+
     }
     
    
@@ -97,6 +121,25 @@ public class Bounder {
         Collections.shuffle(copy);
         return new Bounder(copy);   
     }   
+
+/**
+ * สร้างเฉพาะข้อมูลส่วนที่สนใจออกมา
+ * @param startIndex ตำแหน่งแรกของข้อมูลที่สนใจ
+ * @param endIndex ตำแหน่งสุดท้ายของข้อมูลที่สนใจ
+ * @return ข้อมูลจากตำแหน่งที่สนใจ
+ */
+ 
+public Bounder subBounder(int startIndex, int endIndex) {
+    ArrayList<String> subElement = new ArrayList<>(elements.subList(startIndex, endIndex));
+    
+    if (startIndex < 0 || endIndex > elements.size() || startIndex > endIndex) {
+        throw new IllegalArgumentException("");
+    }
+    
+   
+    return new Bounder(subElement);
+}
+
 
 }
 
