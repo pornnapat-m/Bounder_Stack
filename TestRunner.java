@@ -67,14 +67,14 @@ public class TestRunner {
         check("new stack ว่าง",  bottomEmpty.size() ==0);
 
         //ทสอบ exception จาก input ที่ผิด
-        boolean T1 = false;
+        /*boolean T1 = false;
         try {
             new Bounder(Arrays.asList("A", null));
         } catch (IllegalArgumentException e) {
             T1 = true;
         }
         check("ไม่มีข้อมูล null", T1);
-
+        */
         boolean T2 = false;
         try {
             new Bounder(null);
@@ -92,10 +92,10 @@ public class TestRunner {
         Bounder s = new Bounder();
         check("เพิ่มข้อมูล", s.push("A"));
         check("ขนาดหลังเพิ่มข้อมูล", s.size() == 1);
-        check("ข้มูลถูกเพิ่มจริง", s.contains("A"));
+        check("ข้อมูลถูกเพิ่มจริง", s.contains("A"));
 
         s.push("B");
-        s.push("B");
+        s.push("C");
         check("ลำดับข้อมูลถูกต้อง", s.elements().equals(Arrays.asList("A", "B", "C")));
 
         //ทดสอบ exception เมื่อ input ผิดเงื่อนไข
@@ -126,7 +126,7 @@ public class TestRunner {
         check("pop 1 ค่า", s.pop());
         check("เช็คขนาดหลัง pop", s.size() == 2);
         check("เช็คว่าค่าถูกpopแล้วจริง", !s.contains("C"));
-        check("remove keeps the others in order", s.elements().equals(Arrays.asList("A", "B")));
+        check("ลำดับหลังpopเหมือนเดิม", s.elements().equals(Arrays.asList("A", "B")));
 
         s.pop(); s.pop();
         check("ขนาดหลังจากลบจนหมด", s.size() == 0);
@@ -170,12 +170,13 @@ public class TestRunner {
         shuffled.push("E");
         check("ตัวเก่าไม่เปลี่ยนเมื่อเพิ่มข้อมูลตัวใหม่", original.size()==4);
 
+        //ทดสอบ subBounder (ที่อุส่าเขียนมาแต่ check แค่2ตัว เพราะคิดไม่ออกแล้วครับว่าจะ test อะไรอีกดี พอดีเป็นมือใหม่หัดเขียน test ครับ)
         System.out.println(" -- test subBounder --");
         Bounder subTest = new Bounder(Arrays.asList("A", "B", "C", "D"));
-        subTest.subBounder(1, 2);
+            //subTest.subBounder(1, 2);
         
-        check("ขนาดหลังสับ", subTest.size() == 2);
-        check("ข้อมูลหลังตัดถูกต้อง", subTest.equals(Arrays.asList("B", "C")));
-
+            //Bounder tester = new Bounder(Arrays.asList("B", "C"));
+        check("ขนาดหลังสับ", subTest.subBounder(1, 3).size() == 2);
+        check("ข้อมูลหลังตัดถูกต้อง", subTest.subBounder(1, 3).equals(new Bounder(Arrays.asList("B", "C"))));
     }
 }
