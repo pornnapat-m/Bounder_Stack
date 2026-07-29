@@ -52,8 +52,8 @@ public class Bounder {
      * @return true เมื่อเพิ่มลงในArrayListสำเร็จ
      */
     public boolean push(String s) {
-        if(elements.isEmpty() ) return false;
-        if(elements.size() >capacity)  return false;
+        if(s == null || s.trim().isEmpty()) throw new IllegalArgumentException("ไม่มีข้อมูล");
+        //if(elements.size() >capacity)  return false;
         elements.add(s);
         checkRep();
         return true;
@@ -66,10 +66,18 @@ public class Bounder {
      */
     public boolean pop() {
         if(elements.isEmpty()) return false;
-        elements.remove(capacity-1);
-        checkRep();
-        return true;   
+
+        // elements.remove(capacity-1);
+        // checkRep();
+        // return true;
+
+        boolean isRemove = elements.remove(elements.size()-1) != null;
+        if (isRemove) {
+            checkRep();
+        }
+        return isRemove;
     }
+    
     //Observer
 
     /**
@@ -91,7 +99,7 @@ public class Bounder {
 
     public int size() {
         checkRep();
-        return capacity;   
+        return elements.size();   
     }
     /**
      * หาข้อมูลในArrayList
@@ -132,18 +140,26 @@ public class Bounder {
      * @param endIndex ตำแหน่งสุดท้ายของข้อมูลที่สนใจ
      * @return ข้อมูลจากตำแหน่งที่สนใจ
      */
-    
-public Bounder subBounder(int startIndex, int endIndex) {
-    ArrayList<String> subElement = new ArrayList<>(elements.subList(startIndex, endIndex));
-    
+    public Bounder subBounder(int startIndex, int endIndex) {
     if (startIndex < 0 || endIndex > elements.size() || startIndex > endIndex) {
         throw new IllegalArgumentException("");
     }
-    
-   checkRep();
-    return new Bounder(subElement);
-}
 
+    ArrayList<String> subElement = new ArrayList<>(elements.subList(startIndex, endIndex));
+    checkRep();
+    return new Bounder(subElement);
+    }
+
+    //สารถึงอาจารย์ต่อที่เคารพรัก ในส่วนของ override นี้พวกเราไม่เข้าใจว่าทำงานอย่างไร แต่ เพื่อนสนิท(AI) พาทำแล้วมันทำได้ 
+    //หากอาจารย์มีเวลาว่างหรือสามารถอธิบายให้พวกผมเข้าใจได้ สามารถสอนพวกเราได้ที่ jaruphat.ka@ku.th งับ
+    @Override
+    public boolean equals(Object obj) {
+    if (this == obj) return true;
+    if (obj == null || getClass() != obj.getClass()) return false;
+    Bounder other = (Bounder) obj;
+    // เอา List elements ของทั้งสองตัวมาเทียบกัน
+    return this.elements.equals(other.elements);
+}
 }
 
 
