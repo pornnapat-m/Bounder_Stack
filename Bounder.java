@@ -17,6 +17,7 @@ public class Bounder {
         
     }
     /**
+ 
      * ในlistต้องข้อมูล
      * ข้อมูลแต่ละตัวจะต้องไม่เป็นค่าว่าง
      */
@@ -29,10 +30,12 @@ public class Bounder {
 
     }
     /**
+
      * สร้างArrayListจากข้อมูลที่ใส่
      * @param element คือ ข้อมูลเริ่มต้น
      */
     public Bounder(List<String> element) {
+
         if(element == null ) throw new IllegalArgumentException("ไม่มีข้อมูลเริ่มต้น");
         this.elements = new ArrayList<>(element);
         this.capacity = elements.size();
@@ -40,6 +43,10 @@ public class Bounder {
             if(s.trim()==""){throw new IllegalArgumentException();}
             
         }
+
+        this.elements = new ArrayList<>(element);
+        this.capacity = elements.size();
+
     }
     
    
@@ -114,6 +121,7 @@ public class Bounder {
         Collections.shuffle(copy);
         return new Bounder(copy);   
     }   
+
 /**
  * สร้างเฉพาะข้อมูลส่วนที่สนใจออกมา
  * @param startIndex ตำแหน่งแรกของข้อมูลที่สนใจ
@@ -131,6 +139,7 @@ public Bounder subBounder(int startIndex, int endIndex) {
    
     return new Bounder(subElement);
 }
+
 
 }
 
